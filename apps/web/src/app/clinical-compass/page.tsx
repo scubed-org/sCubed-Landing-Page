@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import ClinicalMentors from '@/components/clinical-compass/ClinicalMentors';
 import ClinicPartners from '@/components/clinical-compass/ClinicPartners';
 import CompassClosing from '@/components/clinical-compass/CompassClosing';
 import CompassFeatures from '@/components/clinical-compass/CompassFeatures';
@@ -32,7 +33,8 @@ export default function ClinicalCompassPage() {
         <ProgramRoute />
         <FieldworkPlans />
         <CompassFeatures />
-        <CompassClosing flushTop />
+        <ClinicalMentors />
+        <CompassClosing />
         <ClinicPartners />
       </Container>
     </>
