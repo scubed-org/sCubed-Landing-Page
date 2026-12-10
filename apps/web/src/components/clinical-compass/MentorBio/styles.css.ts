@@ -17,34 +17,42 @@ const FADE = `calc(${PREVIEW_HEIGHT} * 0.45)`;
 export const BIO_TRANSITION_MS = 400;
 const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
 
-// The fade is always there, but sized to sit just below the text, so it
-// slides into view when a bio closes and out of view when it opens.
-const fadeMask = `linear-gradient(to bottom, #000 calc(100% - ${FADE}), transparent)`;
+// The preview fades out with a plain overlay in the card's own colour (the
+// card's background runs from white to #fafbff). A CSS mask would do the
+// same, but iPad Safari draws masked text on its own layer and redraws it a
+// frame late when the page moves, so it flickers over the cards around it.
+const CARD_COLOUR = '252, 252, 255';
 
 export const bioText = style({
+  position: 'relative',
   overflow: 'hidden',
   fontSize: typography.fontSize.sm,
   lineHeight: typography.lineHeight.relaxed,
   color: colors.neutral[600],
-  maskImage: fadeMask,
-  WebkitMaskImage: fadeMask,
-  maskRepeat: 'no-repeat',
-  WebkitMaskRepeat: 'no-repeat',
-  maskPosition: 'top',
-  WebkitMaskPosition: 'top',
-  maskSize: `100% calc(100% + ${FADE})`,
-  WebkitMaskSize: `100% calc(100% + ${FADE})`,
-  transition: [
-    `max-height ${BIO_TRANSITION_MS}ms ${EASE}`,
-    `mask-size ${BIO_TRANSITION_MS}ms ${EASE}`,
-    `-webkit-mask-size ${BIO_TRANSITION_MS}ms ${EASE}`,
-  ].join(', '),
+  transition: `max-height ${BIO_TRANSITION_MS}ms ${EASE}`,
+  '::after': {
+    content: '""',
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: FADE,
+    background: `linear-gradient(to bottom, rgba(${CARD_COLOUR}, 0), rgb(${CARD_COLOUR}))`,
+    opacity: 0,
+    pointerEvents: 'none',
+    transition: `opacity ${BIO_TRANSITION_MS}ms ${EASE}`,
+  },
   '@media': {
     'screen and (min-width: 768px)': {
       fontSize: typography.fontSize.base,
     },
     '(prefers-reduced-motion: reduce)': {
       transition: 'none',
+      selectors: {
+        '&::after': {
+          transition: 'none',
+        },
+      },
     },
   },
 });
@@ -52,8 +60,11 @@ export const bioText = style({
 // Closed, or closing: cut to the preview with the fade showing.
 export const bioTextClipped = style({
   maxHeight: PREVIEW_HEIGHT,
-  maskSize: '100% 100%',
-  WebkitMaskSize: '100% 100%',
+  selectors: {
+    '&::after': {
+      opacity: 1,
+    },
+  },
 });
 
 // Fully closed. Set only once a bio has finished closing, so the paragraph

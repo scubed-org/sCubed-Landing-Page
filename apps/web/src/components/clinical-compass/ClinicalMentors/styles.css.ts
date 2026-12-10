@@ -29,12 +29,18 @@ export const mentorCard = style({
   boxShadow: '0 10px 40px rgba(0, 0, 0, 0.08)',
   transition:
     'transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease',
-  ':hover': {
-    transform: 'translateY(-4px)',
-    boxShadow: '0 20px 60px rgba(122, 126, 237, 0.2)',
-    borderColor: colors.primary[200],
-  },
   '@media': {
+    // Lift on hover only where there is a real pointer. On iPad a tap
+    // would leave the card lifted and nudge it while a bio opens.
+    '(hover: hover)': {
+      selectors: {
+        '&:hover': {
+          transform: 'translateY(-4px)',
+          boxShadow: '0 20px 60px rgba(122, 126, 237, 0.2)',
+          borderColor: colors.primary[200],
+        },
+      },
+    },
     // Tablet: photo beside the name, bio across the full card.
     [TABLET_UP]: {
       display: 'grid',
