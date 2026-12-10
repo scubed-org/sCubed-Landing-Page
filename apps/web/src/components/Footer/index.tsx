@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 
+import aceLogo from '../../images/ACE-logo.png';
 import capterraLogo from '../../images/Capterra.png';
 import g2Logo from '../../images/G2.png';
 import getAppLogo from '../../images/GetApp.png';
@@ -23,6 +24,7 @@ import {
   bottomSection,
   brandDescription,
   brandSection,
+  certificationImage,
   columnTitle,
   contactInfo,
   contactItem,
@@ -141,6 +143,13 @@ const Footer: React.FC = () => {
                 src={hipaaImage}
                 alt="HIPAA Compliant"
                 className={hipaaLogo}
+                quality={75}
+              />
+              <Image
+                src={aceLogo}
+                alt="BACB Authorized Continuing Education Provider"
+                className={certificationImage}
+                placeholder="blur"
                 quality={75}
               />
             </div>
