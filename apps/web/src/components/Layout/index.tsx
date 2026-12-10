@@ -17,7 +17,8 @@ const Layout: FC<LayoutProps> = ({
 }) => {
   return (
     <Container>
-      <div className={headerWrapperStyles}>
+      {/* data-site-header lets pages keep content clear of this sticky bar */}
+      <div className={headerWrapperStyles} data-site-header>
         <Navigation />
       </div>
 
