@@ -19,6 +19,7 @@ import {
   heroTitle,
   heroTitleHighlight,
 } from '../../data-collection/DataCollectionHero/styles.css';
+
 import {
   migrationHeroContent,
   migrationHeroImageContent,

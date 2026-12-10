@@ -3,6 +3,7 @@ import React from 'react';
 
 import { sectionContainer, sectionTitle, tintedSection } from '../shared.css';
 import MentorBio from '../MentorBio';
+import MentorBioGroup from '../MentorBioGroup';
 
 import {
   mentorBio,
@@ -17,6 +18,7 @@ import {
 } from './styles.css';
 
 import breeImg from '@/images/clinical-compass-bree-jackson.jpg';
+import carrieImg from '@/images/clinical-compass-carrie-freimuth.jpg';
 import kendraImg from '@/images/clinical-compass-kendra-hammond.jpg';
 import nathanielImg from '@/images/clinical-compass-nathaniel-hill.png';
 
@@ -42,7 +44,7 @@ const mentors: Mentor[] = [
   {
     id: 'kendra-hammond',
     name: 'Kendra Hammond',
-    credentials: 'MS, BCBA',
+    credentials: 'MS, BCBA (MA, MD, VA, TN, NC)',
     image: kendraImg,
     bio: [
       'My career in Applied Behavior Analysis began in Connecticut, where I started as a behavior technician in an autism-specific early intervention program. It was there that I was introduced to the science of ABA and, in particular, verbal behavior. That experience gave me a strong foundation in direct therapy, caregiver collaboration, and the unique skills required to provide effective services in a family’s home. It also sparked a lasting curiosity about how people learn, communicate, and develop meaningful connections with the world around them.',
@@ -65,38 +67,49 @@ const mentors: Mentor[] = [
       'I care deeply about training the next generation of behavior analysts. As a supervisor, I help supervisees turn what they learn in their coursework into practical skills they can use with real clients. I also teach at the university level and am pursuing a PhD in Behavioral Science, with research focused on public policy and on strengthening the field’s voice in legislative and public settings.',
     ],
   },
+  {
+    id: 'carrie-freimuth',
+    name: 'Carrie Freimuth',
+    credentials: 'PhD, BCBA-D, LBA',
+    image: carrieImg,
+    bio: [
+      'Carrie Freimuth is a Ph.D., board-certified behavior analyst (doctoral level), L.B.A, who has 25 years of experience in applied behavior analysis. She earned her doctorate in the Experimental Analysis of Behavior from the University of Florida in 2006, and went on to teach ABA in the state-college system of California. She has practiced in a wide variety of settings, including hospitals, clinics, homes, schools, and residential settings, and has spent many years as a quality reviewer for healthcare organizations. She is a published author in behavioral journals, such as the Journal of Applied Behavior Analysis.',
+    ],
+  },
 ];
 
 const ClinicalMentors: React.FC = () => (
   <section className={tintedSection}>
     <div className={sectionContainer}>
       <h2 className={sectionTitle}>Our Clinical Mentors</h2>
-      <div className={mentorsList}>
-        {mentors.map((mentor) => (
-          <article key={mentor.id} className={mentorCard}>
-            <div className={mentorHeader}>
-              <div className={mentorImageWrapper}>
-                <Image
-                  src={mentor.image}
-                  alt={`${mentor.name}, ${mentor.credentials}`}
-                  width={160}
-                  height={160}
-                  sizes="(min-width: 1025px) 160px, 120px"
-                  placeholder="blur"
-                  className={mentorImage}
-                />
+      <MentorBioGroup>
+        <div className={mentorsList}>
+          {mentors.map((mentor) => (
+            <article key={mentor.id} className={mentorCard}>
+              <div className={mentorHeader}>
+                <div className={mentorImageWrapper}>
+                  <Image
+                    src={mentor.image}
+                    alt={`${mentor.name}, ${mentor.credentials}`}
+                    width={160}
+                    height={160}
+                    sizes="(min-width: 1025px) 160px, 120px"
+                    placeholder="blur"
+                    className={mentorImage}
+                  />
+                </div>
+                <div className={mentorInfo}>
+                  <h3 className={mentorName}>{mentor.name}</h3>
+                  <p className={mentorCredentials}>{mentor.credentials}</p>
+                </div>
               </div>
-              <div className={mentorInfo}>
-                <h3 className={mentorName}>{mentor.name}</h3>
-                <p className={mentorCredentials}>{mentor.credentials}</p>
+              <div className={mentorBio}>
+                <MentorBio id={`${mentor.id}-bio`} paragraphs={mentor.bio} />
               </div>
-            </div>
-            <div className={mentorBio}>
-              <MentorBio id={`${mentor.id}-bio`} paragraphs={mentor.bio} />
-            </div>
-          </article>
-        ))}
-      </div>
+            </article>
+          ))}
+        </div>
+      </MentorBioGroup>
     </div>
   </section>
 );
