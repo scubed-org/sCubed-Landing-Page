@@ -1,4 +1,44 @@
+# Security scans: templates/sast-template standard pipeline (report only).
+include:
+  - project: 'templates/sast-template'
+    ref: master
+    file: '/templates/standard/.gitlab-ci-v2.yml'
+
+# Scans run on every branch push. No merge request pipelines.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - when: always
+
+# Report only for now: a failed scan never stops the pipeline.
+sonar:scan:
+  allow_failure: true
+  rules:
+    - if: $VTN_SONAR_ENABLED != "true" || $VTN_SKIP_SCANS == "true"
+      when: never
+    - !reference [.vtn_rules, rules]
+
+semgrep-sast:
+  allow_failure: true
+
+secret_detection:
+  allow_failure: true
+
+security:gate:
+  allow_failure: true
+
+trivy:scan:
+  allow_failure: true
+
+variables:
+  VTN_ALWAYS_SCAN_BRANCHES: '/.*/'
+  VTN_SONAR_PROJECT_KEY: "scubed-landing-page"
+  VTN_SONAR_SOURCES: "."
+
 stages:
+  - std:lint
+  - std:security
   - build
   - deploy
 
